@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arubit · Desarrollo de software a medida</title>
+<meta name="description" content="Arubit diseña y desarrolla aplicaciones web, móviles y software a medida. Código limpio, entregas cada dos semanas y un equipo que habla claro.">
+<meta property="og:title" content="Arubit · Desarrollo de software">
+<meta property="og:description" content="Construimos el software que hace avanzar tu negocio.">
+<meta name="theme-color" content="#0e0e10">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f6f3,#0e0e10);--ink:light-dark(#0e0e10,#f2f2ee);--mute:light-dark(#5a5a61,#a5a5ad);
+--line:light-dark(#dcdcd5,#2a2a2f);--card:light-dark(#ffffff,#17171a);--con:light-dark(#e6e6e0,#1c1c20);
+--acc:light-dark(#2b50ff,#7b93ff);--tint:light-dark(#e0e6ff,#1a2046);
+--blk:#0e0e10;--paper:#f6f6f3;--blue:#2b50ff;--graf:#2a2a31;
+--h:"Outfit",system-ui,sans-serif;--b:"Inter",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--b);overflow-x:clip}
+img,svg{max-width:100%}
+h1,h2,h3,h4{font-family:var(--h);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(38px,5.4vw,66px);font-weight:800}
+h2{font-size:clamp(32px,4vw,50px)}
+h3{font-size:21px;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.dark{background:var(--blk);color:var(--paper);--mute:#a5a5ad;--line:#2c2c31;--card:#17171a;--acc:#7b93ff}
+.con{background:var(--con)}
+.tag{font:600 15px/1 var(--h);display:inline-flex;align-items:center;gap:.35em;color:var(--mute);margin-bottom:18px}
+.dark .tag::before,.dark .tag::after{color:#f6f6f3}
+.tag::before{content:"[";font-weight:800;color:var(--ink)}.tag::after{content:"]";font-weight:800;color:var(--ink)}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:60ch}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:clamp(32px,4vw,56px)}
+@media(max-width:820px){.head{grid-template-columns:minmax(0,1fr)}}
+.btn{font:600 16px/1 var(--h);display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:12px;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.p{background:var(--blue);color:#fff}.btn.p:hover{background:#1d3de0}
+.btn.g{border-color:currentColor}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:68px;flex-wrap:wrap;padding-block:8px}
+.logo{height:28px;width:auto;color:var(--ink);display:block}
+nav .links{display:flex;gap:22px;margin-left:auto;font:500 15px var(--h);flex-wrap:wrap}
+nav .links a{text-decoration:none;color:var(--mute)}nav .links a:hover{color:var(--ink)}
+.seg{display:flex;background:var(--con);border-radius:12px;padding:4px;gap:2px}
+.seg a{font:600 14px/1 var(--h);text-decoration:none;padding:11px 14px;border-radius:9px;color:var(--mute);white-space:nowrap}
+.seg a[aria-current=true]{background:var(--ink);color:var(--bg)}
+.navcta{display:none;font:600 14px/1 var(--h);text-decoration:none;padding:12px 16px;border-radius:10px;background:var(--acc);color:#fff;margin-left:auto}
+@media(max-width:900px){nav .links{display:none}.navcta{display:inline-flex}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1{margin-bottom:24px}
+.hero .lead{color:#c4c4cb;margin-bottom:34px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:44px;padding-top:24px;border-top:1px solid #2c2c31;color:#c4c4cb;font-size:15px}
+.facts b{display:block;font:700 18px var(--h);color:#fff}
+.art{position:relative;aspect-ratio:338/268;width:100%}
+.art>svg{position:absolute;inset:0;width:100%;height:100%;color:var(--graf)}
+.win{position:absolute;left:17%;top:22%;width:66%;background:#16161a;border:1px solid #34343b;border-radius:14px;box-shadow:0 30px 60px -20px #000;overflow:hidden}
+.win .bar{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid #2a2a30;align-items:center}
+.win .bar i{width:10px;height:10px;border-radius:50%;background:#3a3a42}
+.win .bar span{margin-left:10px;font:12px var(--m);color:#8b8b94}
+.win pre{margin:0;padding:16px 18px 20px;font:clamp(10px,1.05vw,13.5px)/1.75 var(--m);color:#d6d6dc;overflow:hidden;white-space:pre}
+.k{color:#8fa3ff}.s{color:#b9f0c9}.c{color:#6f6f78}.f{color:#fff;font-weight:600}
+.phone{position:absolute;right:-1%;bottom:1%;width:30%;background:var(--paper);color:var(--blk);border-radius:22px;padding:12px;border:5px solid #2e2e34;box-shadow:0 30px 50px -16px #000}
+.phone small{font:600 11px var(--h);color:#6a6a72;display:block}
+.phone b{font:800 clamp(18px,2.4vw,30px)/1.1 var(--h);display:block;margin:2px 0 8px}
+.bars{display:flex;align-items:end;gap:4px;height:52px;margin-bottom:10px}
+.bars i{flex:1;background:var(--blue);border-radius:3px 3px 0 0}
+.bars i:nth-child(odd){background:#c9d3ff}
+.row{display:flex;justify-content:space-between;font:500 11px var(--b);padding:6px 0;border-top:1px solid #e3e3de}
+.chip{position:absolute;left:4%;bottom:10%;background:var(--blue);color:#fff;font:600 13px/1 var(--h);padding:10px 14px;border-radius:10px;display:flex;gap:8px;align-items:center;box-shadow:0 14px 30px -10px #000}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:#b9f0c9}
+
+/* servicios */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.svc svg{width:44px;height:44px;color:var(--acc)}
+.svc p{color:var(--mute)}
+.svc ul{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.svc li{font:500 13px var(--b);background:var(--con);padding:5px 10px;border-radius:999px}
+
+/* proceso */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--paper)}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{padding:28px 24px 8px 0;position:relative}
+.step::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--blue);border:3px solid var(--blk)}
+.step .n{font:800 clamp(40px,5vw,64px)/1 var(--h);color:#34343a;margin-bottom:14px}
+.step h3{margin-bottom:10px}
+.step p{color:#b9b9c0;font-size:15px}
+.step em{display:block;font-style:normal;margin-top:14px;font:500 14px var(--b);color:#fff}
+
+/* proyectos */
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.pc{display:flex;flex-direction:column;gap:14px}
+.shot{aspect-ratio:16/11;border-radius:18px;padding:22px;display:flex;align-items:end;overflow:hidden;position:relative}
+.shot .ui{background:#fff;color:#0e0e10;border-radius:12px 12px 0 0;width:100%;height:82%;padding:14px;box-shadow:0 -10px 30px -12px #0005;display:grid;gap:8px;align-content:start;margin-bottom:-22px}
+.ui .t{font:700 14px var(--h);display:flex;justify-content:space-between}
+.ui .ln{height:9px;border-radius:5px;background:#e7e7e2}
+.ui .cells{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ui .cells i{height:34px;border-radius:8px;background:#eef1ff}
+.ui .cells i.on{background:var(--blue)}
+.pc h3{font-size:22px}
+.pc p{color:var(--mute)}
+.pc .meta{display:flex;gap:8px;flex-wrap:wrap}
+.pc .meta span{font:500 13px var(--b);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+.note{font-size:13px;color:var(--mute);margin-top:22px}
+
+/* stack */
+.stack-row{display:flex;flex-wrap:wrap;gap:10px 28px;font:700 clamp(20px,2.4vw,30px) var(--h);color:var(--mute)}
+.stack-row span::before{content:"[ ";color:var(--acc)}.stack-row span::after{content:" ]";color:var(--acc)}
+
+/* contacto */
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px)}
+@media(max-width:860px){.ct{grid-template-columns:minmax(0,1fr)}}
+.ct h2{margin-bottom:20px}
+.ct .lead{color:#c4c4cb;margin-bottom:30px}
+.ways{display:grid;gap:14px}
+.ways div{border-top:1px solid #2c2c31;padding-top:14px}
+.ways small{display:block;color:#8b8b94;font-size:14px}
+.ways b{font:600 19px var(--h)}
+form{background:#17171a;border:1px solid #2c2c31;border-radius:20px;padding:clamp(20px,3vw,34px);display:grid;gap:16px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+label{display:grid;gap:7px;font:500 14px var(--b);color:#c4c4cb}
+input,select,textarea{font:16px var(--b);color:#fff;background:#0e0e10;border:1px solid #34343b;border-radius:10px;padding:13px 14px;min-height:48px;width:100%}
+textarea{min-height:120px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:500 14px var(--b);color:#d6d6dc;background:transparent;border:1px solid #34343b;border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+#ok{font-size:14px;color:#b9f0c9;min-height:1.4em}
+footer{border-top:1px solid #2c2c31}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;font-size:14px;color:#8b8b94}
+footer .logo{color:#fff;height:24px}
+footer nav{all:unset;display:flex;gap:20px;flex-wrap:wrap}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+
+/* marca */
+.bh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+@media(max-width:820px){.bh{grid-template-columns:minmax(0,1fr)}}
+.bh .big{width:100%;height:auto;color:var(--paper)}
+.toc{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.toc a{flex:none;font:600 14px var(--h);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:12px 16px}
+.toc a:hover{background:var(--ink);color:var(--bg)}
+.lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.tile{border-radius:18px;padding:clamp(28px,4vw,48px) 28px;display:grid;place-items:center;min-height:200px;position:relative;border:1px solid var(--line)}
+.tile svg{width:82%;height:auto}
+.tile .ic{width:40%}
+.tile figcaption,.cap{position:absolute;left:16px;bottom:12px;font:500 13px var(--b);opacity:.75}
+figure{margin:0}
+.t-paper{background:var(--paper);color:var(--blk)}.t-blk{background:var(--blk);color:var(--paper);border-color:#2c2c31}.t-blue{background:var(--blue);color:#fff;border-color:var(--blue)}.t-con{background:#e6e6e0;color:var(--blk)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:16px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.rule h3{font-size:18px;margin-bottom:8px}
+.rule p{color:var(--mute);font-size:15px}
+.space{position:relative;margin:14px auto 18px;width:min(100%,360px);padding:34px;border:1.5px dashed var(--acc);border-radius:6px;color:var(--ink)}
+.space svg{display:block;width:100%;height:auto}
+.space i{position:absolute;font:700 13px var(--m);color:var(--acc);font-style:normal}
+.dont{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-top:16px}
+.dont figure{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 16px 46px;display:grid;place-items:center;position:relative;min-height:120px;overflow:hidden}
+.dont svg{width:80%;height:auto}
+.dont figcaption{position:absolute;left:14px;bottom:12px;right:14px;font:500 13px var(--b);color:var(--mute)}
+.dont figure::after{content:"";position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:50%;background:#e5484d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7l10 10M17 7L7 17' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")}
+.sw{display:grid;grid-template-columns:2fr 1.2fr 1fr 1fr 1fr;gap:12px}
+@media(max-width:820px){.sw{grid-template-columns:repeat(2,minmax(0,1fr))}.sw .sc:first-child{grid-column:1/-1}}
+.sc{border-radius:18px;padding:20px;min-height:230px;display:flex;flex-direction:column;justify-content:end;gap:4px;border:1px solid var(--line)}
+.sc b{font:700 20px var(--h)}
+.sc span{font:13px var(--m);opacity:.8}
+.sc p{font-size:14px;opacity:.85;margin-top:6px}
+.prop{display:flex;height:44px;border-radius:12px;overflow:hidden;margin-top:16px;border:1px solid var(--line)}
+.prop div{display:flex;align-items:center;padding:0 12px;font:600 13px var(--h);white-space:nowrap;overflow:hidden}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:16px}
+.pair{border-radius:14px;padding:18px;font:600 15px var(--h);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pair small{font:500 13px var(--b);opacity:.85}
+.fonts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;gap:12px;align-content:start}
+.fc .aa{font-size:clamp(64px,8vw,104px);line-height:1}
+.fc p{color:var(--mute);font-size:15px}
+.scale{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.scale div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:baseline;padding:16px 24px;border-top:1px solid var(--line)}
+.scale div:first-child{border-top:0}
+.scale small{font:13px var(--m);color:var(--mute)}
+@media(max-width:560px){.scale div{grid-template-columns:minmax(0,1fr)}}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.rc{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.rc .v{min-height:210px;display:grid;place-items:center;padding:24px;position:relative;overflow:hidden}
+.rc .d{padding:20px 22px}
+.rc .d p{color:var(--mute);font-size:15px;margin-top:6px}
+.fr{font:800 clamp(28px,3.4vw,42px)/1.1 var(--h);text-align:center}
+.fr span{color:var(--acc)}
+.mark{font:700 20px var(--h);display:flex;gap:10px;align-items:center}
+.mark::before{content:"[ 02 ]";font:700 14px var(--m);color:var(--blue)}
+.pat{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M14 18h-4v20h4M42 18h4v20h-4' fill='none' stroke='%232b50ff' stroke-width='3'/%3E%3C/svg%3E");opacity:.55}
+.photo{width:78%;aspect-ratio:4/3;position:relative}
+.photo>svg{position:absolute;inset:0;width:100%;height:100%;color:var(--ink)}
+.photo>div{position:absolute;inset:23% 23%;border-radius:6px;background:linear-gradient(160deg,#8aa0ff,#2b50ff 60%,#1a2fa8)}
+.voice{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.vc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.vc h3{margin-bottom:8px}
+.vc p{color:var(--mute);font-size:15px}
+.say{margin-top:16px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+.say>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.say>div:first-child{border-top:0;font:700 16px var(--h)}
+.say>div>*{padding:16px 22px}
+.say>div>*:first-child{border-right:1px solid var(--line)}
+.say .y{color:var(--ink)}.say .x{color:var(--mute);text-decoration:line-through;text-decoration-color:#e5484d55}
+@media(max-width:600px){.say>div{grid-template-columns:minmax(0,1fr)}.say>div>*:first-child{border-right:0;border-bottom:1px dashed var(--line)}}
+.apps{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.7fr);gap:16px}
+@media(max-width:900px){.apps{grid-template-columns:minmax(0,1fr)}}
+.app{background:var(--con);border-radius:18px;padding:28px;display:grid;place-items:center;gap:14px;position:relative;min-height:300px;align-content:center}
+.card{width:min(100%,340px);aspect-ratio:85/55;border-radius:10px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 30px -18px #0007}
+.card svg{height:22px;width:auto}
+.card p{font:500 12px/1.5 var(--b)}
+.card .nm{font:700 16px var(--h)}
+.post{width:min(100%,260px);aspect-ratio:1;background:var(--blk);color:#fff;border-radius:12px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 30px -18px #0007}
+.post b{font:800 26px/1.05 var(--h)}
+.post b span{color:#8fa3ff}
+.post svg{height:16px;width:auto}
+.avs{display:flex;gap:14px;align-items:end;flex-wrap:wrap;justify-content:center}
+.av{display:grid;place-items:center;border-radius:22%;background:var(--blk);color:#fff}
+.av svg{width:56%;height:auto}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="ic" viewBox="47 63 338 268"><path fill="currentColor" fill-rule="evenodd" d="M192.5,298.0L192.5,264.5L166.3,264.0L140.0,263.5L136.8,260.2L133.5,257.0L133.3,199.2C133.0,137.0 132.9,138.7 138.3,134.6C141.0,132.6 142.7,132.5 166.8,132.0L192.5,131.5L192.5,98.0L192.5,64.5L161.0,64.2C136.4,64.0 127.6,64.3 120.7,65.5C90.8,70.7 65.0,91.7 53.5,120.5C47.4,135.8 47.0,140.3 47.0,197.1C47.0,251.7 47.4,258.3 51.9,271.2C61.8,299.8 85.9,321.9 115.5,329.3C125.1,331.8 124.9,331.7 159.5,331.6L192.5,331.5L192.5,298.0ZM319.5,328.6C354.3,318.0 379.0,289.2 383.9,253.5C384.6,248.9 385.0,226.3 385.0,197.1C385.0,144.1 384.6,138.3 379.4,123.8C369.7,96.6 348.0,76.1 319.3,67.3C310.6,64.6 310.1,64.6 275.7,64.2C249.6,63.9 240.5,64.1 239.4,65.0C238.2,66.0 238.0,71.5 238.0,97.9C238.0,121.2 238.3,129.9 239.2,130.8C240.1,131.7 247.0,132.0 264.2,132.0C289.8,132.0 293.2,132.5 296.4,137.1C297.8,139.2 298.0,145.5 298.0,198.0C298.0,250.5 297.8,256.8 296.4,258.9C293.1,263.5 289.9,264.0 263.6,264.0C242.3,264.0 239.1,264.2 238.6,265.6C238.3,266.5 238.0,281.2 238.0,298.4C238.0,322.0 238.3,329.9 239.2,330.9C240.2,331.8 248.3,332.0 275.5,331.8C310.4,331.4 310.5,331.4 319.5,328.6Z"/></symbol>
+<symbol id="wm" viewBox="486 46 1067 286"><path fill="currentColor" fill-rule="evenodd" d="M634.0,323.1C642.8,320.5 653.6,315.5 660.8,310.6L666.0,307.1L666.0,313.9C666.0,317.8 666.5,321.1 667.2,321.8C668.9,323.5 717.1,323.5 718.8,321.8C720.4,320.2 720.5,224.5 718.9,211.5C717.6,200.6 713.2,187.1 707.8,177.0C686.4,136.8 639.9,114.4 593.0,121.4C550.9,127.8 517.7,155.1 505.1,193.8C486.1,251.9 526.2,313.4 590.5,325.0C593.2,325.5 602.5,325.7 611.0,325.6C623.3,325.3 628.1,324.8 634.0,323.1ZM1000.3,322.6C1029.3,314.0 1052.7,293.1 1062.4,267.1C1068.7,250.3 1068.5,253.2 1068.5,186.0L1068.5,124.5L1042.6,124.2C1022.5,124.0 1016.5,124.3 1015.8,125.2C1015.4,125.9 1015.0,152.2 1015.0,183.6C1015.0,246.4 1015.0,246.5 1008.8,256.3C990.6,284.9 946.5,280.7 933.8,249.2C931.5,243.5 931.5,243.1 931.0,184.0L930.5,124.5L904.6,124.2C884.5,124.0 878.5,124.3 877.8,125.2C876.7,127.1 876.8,232.8 878.0,243.5C882.4,282.9 912.2,315.4 952.0,324.1C964.9,326.9 988.2,326.2 1000.3,322.6ZM1227.3,323.1C1235.9,320.7 1248.6,315.4 1256.3,310.8C1280.0,296.8 1298.4,271.9 1304.7,245.4C1307.4,233.6 1307.2,211.5 1304.2,199.6C1295.5,164.9 1267.5,135.9 1232.3,125.0C1223.2,122.2 1209.0,120.0 1199.9,120.0C1182.5,120.0 1160.0,126.6 1147.8,135.2L1145.0,137.1L1144.8,92.3L1144.5,47.5L1118.3,47.2L1092.0,47.0L1091.5,49.2C1091.2,50.5 1091.1,93.1 1091.3,144.0C1091.7,248.2 1091.3,242.5 1099.5,261.7C1104.3,272.9 1107.3,277.8 1116.3,288.7C1130.6,306.1 1154.8,320.1 1178.3,324.6C1189.3,326.7 1217.2,325.8 1227.3,323.1ZM794.8,321.8C795.7,320.9 796.0,305.9 796.0,260.5C796.0,193.1 795.9,194.1 803.0,185.1C805.4,182.1 809.1,178.9 812.3,177.3C817.4,174.6 818.0,174.5 836.7,174.2C850.9,173.9 856.2,173.5 857.0,172.5C857.7,171.7 857.9,163.5 857.8,147.9L857.5,124.5L831.5,124.5C807.2,124.6 805.0,124.7 798.0,126.9C769.4,135.7 748.6,159.0 743.4,188.0C741.6,198.3 741.4,320.0 743.2,321.8C744.9,323.5 793.1,323.5 794.8,321.8ZM1384.0,321.1C1385.2,318.7 1385.4,127.2 1384.2,125.2C1383.5,124.3 1377.5,124.0 1357.4,124.2L1331.5,124.5L1331.2,222.4C1331.1,293.9 1331.3,320.6 1332.1,321.6C1333.0,322.7 1338.4,323.0 1358.1,323.0C1381.6,323.0 1383.0,322.9 1384.0,321.1ZM1552.5,298.5L1552.5,274.5L1528.0,274.0C1501.8,273.5 1500.3,273.2 1495.3,267.8C1490.1,262.3 1490.0,261.2 1490.0,216.0L1490.0,174.0L1518.2,174.0C1533.8,174.0 1547.1,173.6 1547.8,173.2C1548.7,172.5 1549.0,166.9 1548.8,148.4L1548.5,124.5L1519.3,124.2L1490.0,124.0L1489.8,101.2L1489.5,78.5L1463.5,78.5L1437.5,78.5L1437.2,101.2L1437.0,123.9L1423.2,124.2L1409.5,124.5L1409.2,148.4C1409.0,166.9 1409.3,172.5 1410.2,173.2C1410.9,173.6 1417.2,174.0 1424.2,174.0L1437.0,174.0L1437.0,221.9C1437.0,248.2 1437.4,271.9 1437.9,274.6C1441.3,292.6 1453.0,307.9 1469.2,315.9C1482.2,322.4 1486.1,322.9 1521.5,322.7L1552.5,322.5L1552.5,298.5ZM598.3,274.5C588.4,272.3 577.0,265.8 570.0,258.4C560.0,247.6 556.0,237.4 556.0,222.6C556.0,215.6 556.6,211.9 558.4,206.8C561.4,198.4 568.6,188.2 575.3,182.8C598.3,164.6 634.0,168.1 652.0,190.3C660.5,200.8 664.0,210.3 664.0,223.0C664.0,237.7 659.5,248.5 649.0,259.0C635.2,272.9 616.7,278.5 598.3,274.5ZM1189.5,275.0C1173.0,271.7 1157.9,260.7 1151.0,246.9C1140.2,225.7 1144.3,202.5 1161.5,186.2C1172.3,175.8 1184.4,171.0 1199.5,171.0C1225.7,171.0 1248.7,190.0 1253.1,215.4C1256.8,236.9 1244.7,259.5 1223.7,270.2C1214.4,274.9 1199.6,277.0 1189.5,275.0ZM1370.5,106.9C1377.1,103.5 1380.8,100.2 1383.7,95.2C1386.1,91.1 1386.5,89.4 1386.5,82.5C1386.5,73.4 1385.0,69.3 1379.2,63.4C1365.4,49.2 1340.1,52.9 1331.5,70.5C1323.5,86.8 1333.0,104.4 1352.5,109.4C1356.4,110.4 1366.5,109.0 1370.5,106.9Z"/></symbol>
+<symbol id="lg" viewBox="47 46 1506 285"><path fill="currentColor" fill-rule="evenodd" d="M192.5,298.0L192.5,264.5L166.3,264.0L140.0,263.5L136.8,260.2L133.5,257.0L133.3,199.2C133.0,137.0 132.9,138.7 138.3,134.6C141.0,132.6 142.7,132.5 166.8,132.0L192.5,131.5L192.5,98.0L192.5,64.5L161.0,64.2C136.4,64.0 127.6,64.3 120.7,65.5C90.8,70.7 65.0,91.7 53.5,120.5C47.4,135.8 47.0,140.3 47.0,197.1C47.0,251.7 47.4,258.3 51.9,271.2C61.8,299.8 85.9,321.9 115.5,329.3C125.1,331.8 124.9,331.7 159.5,331.6L192.5,331.5L192.5,298.0ZM319.5,328.6C354.3,318.0 379.0,289.2 383.9,253.5C384.6,248.9 385.0,226.3 385.0,197.1C385.0,144.1 384.6,138.3 379.4,123.8C369.7,96.6 348.0,76.1 319.3,67.3C310.6,64.6 310.1,64.6 275.7,64.2C249.6,63.9 240.5,64.1 239.4,65.0C238.2,66.0 238.0,71.5 238.0,97.9C238.0,121.2 238.3,129.9 239.2,130.8C240.1,131.7 247.0,132.0 264.2,132.0C289.8,132.0 293.2,132.5 296.4,137.1C297.8,139.2 298.0,145.5 298.0,198.0C298.0,250.5 297.8,256.8 296.4,258.9C293.1,263.5 289.9,264.0 263.6,264.0C242.3,264.0 239.1,264.2 238.6,265.6C238.3,266.5 238.0,281.2 238.0,298.4C238.0,322.0 238.3,329.9 239.2,330.9C240.2,331.8 248.3,332.0 275.5,331.8C310.4,331.4 310.5,331.4 319.5,328.6ZM634.0,323.1C642.8,320.5 653.6,315.5 660.8,310.6L666.0,307.1L666.0,313.9C666.0,317.8 666.5,321.1 667.2,321.8C668.9,323.5 717.1,323.5 718.8,321.8C720.4,320.2 720.5,224.5 718.9,211.5C717.6,200.6 713.2,187.1 707.8,177.0C686.4,136.8 639.9,114.4 593.0,121.4C550.9,127.8 517.7,155.1 505.1,193.8C486.1,251.9 526.2,313.4 590.5,325.0C593.2,325.5 602.5,325.7 611.0,325.6C623.3,325.3 628.1,324.8 634.0,323.1ZM1000.3,322.6C1029.3,314.0 1052.7,293.1 1062.4,267.1C1068.7,250.3 1068.5,253.2 1068.5,186.0L1068.5,124.5L1042.6,124.2C1022.5,124.0 1016.5,124.3 1015.8,125.2C1015.4,125.9 1015.0,152.2 1015.0,183.6C1015.0,246.4 1015.0,246.5 1008.8,256.3C990.6,284.9 946.5,280.7 933.8,249.2C931.5,243.5 931.5,243.1 931.0,184.0L930.5,124.5L904.6,124.2C884.5,124.0 878.5,124.3 877.8,125.2C876.7,127.1 876.8,232.8 878.0,243.5C882.4,282.9 912.2,315.4 952.0,324.1C964.9,326.9 988.2,326.2 1000.3,322.6ZM1227.3,323.1C1235.9,320.7 1248.6,315.4 1256.3,310.8C1280.0,296.8 1298.4,271.9 1304.7,245.4C1307.4,233.6 1307.2,211.5 1304.2,199.6C1295.5,164.9 1267.5,135.9 1232.3,125.0C1223.2,122.2 1209.0,120.0 1199.9,120.0C1182.5,120.0 1160.0,126.6 1147.8,135.2L1145.0,137.1L1144.8,92.3L1144.5,47.5L1118.3,47.2L1092.0,47.0L1091.5,49.2C1091.2,50.5 1091.1,93.1 1091.3,144.0C1091.7,248.2 1091.3,242.5 1099.5,261.7C1104.3,272.9 1107.3,277.8 1116.3,288.7C1130.6,306.1 1154.8,320.1 1178.3,324.6C1189.3,326.7 1217.2,325.8 1227.3,323.1ZM794.8,321.8C795.7,320.9 796.0,305.9 796.0,260.5C796.0,193.1 795.9,194.1 803.0,185.1C805.4,182.1 809.1,178.9 812.3,177.3C817.4,174.6 818.0,174.5 836.7,174.2C850.9,173.9 856.2,173.5 857.0,172.5C857.7,171.7 857.9,163.5 857.8,147.9L857.5,124.5L831.5,124.5C807.2,124.6 805.0,124.7 798.0,126.9C769.4,135.7 748.6,159.0 743.4,188.0C741.6,198.3 741.4,320.0 743.2,321.8C744.9,323.5 793.1,323.5 794.8,321.8ZM1384.0,321.1C1385.2,318.7 1385.4,127.2 1384.2,125.2C1383.5,124.3 1377.5,124.0 1357.4,124.2L1331.5,124.5L1331.2,222.4C1331.1,293.9 1331.3,320.6 1332.1,321.6C1333.0,322.7 1338.4,323.0 1358.1,323.0C1381.6,323.0 1383.0,322.9 1384.0,321.1ZM1552.5,298.5L1552.5,274.5L1528.0,274.0C1501.8,273.5 1500.3,273.2 1495.3,267.8C1490.1,262.3 1490.0,261.2 1490.0,216.0L1490.0,174.0L1518.2,174.0C1533.8,174.0 1547.1,173.6 1547.8,173.2C1548.7,172.5 1549.0,166.9 1548.8,148.4L1548.5,124.5L1519.3,124.2L1490.0,124.0L1489.8,101.2L1489.5,78.5L1463.5,78.5L1437.5,78.5L1437.2,101.2L1437.0,123.9L1423.2,124.2L1409.5,124.5L1409.2,148.4C1409.0,166.9 1409.3,172.5 1410.2,173.2C1410.9,173.6 1417.2,174.0 1424.2,174.0L1437.0,174.0L1437.0,221.9C1437.0,248.2 1437.4,271.9 1437.9,274.6C1441.3,292.6 1453.0,307.9 1469.2,315.9C1482.2,322.4 1486.1,322.9 1521.5,322.7L1552.5,322.5L1552.5,298.5ZM598.3,274.5C588.4,272.3 577.0,265.8 570.0,258.4C560.0,247.6 556.0,237.4 556.0,222.6C556.0,215.6 556.6,211.9 558.4,206.8C561.4,198.4 568.6,188.2 575.3,182.8C598.3,164.6 634.0,168.1 652.0,190.3C660.5,200.8 664.0,210.3 664.0,223.0C664.0,237.7 659.5,248.5 649.0,259.0C635.2,272.9 616.7,278.5 598.3,274.5ZM1189.5,275.0C1173.0,271.7 1157.9,260.7 1151.0,246.9C1140.2,225.7 1144.3,202.5 1161.5,186.2C1172.3,175.8 1184.4,171.0 1199.5,171.0C1225.7,171.0 1248.7,190.0 1253.1,215.4C1256.8,236.9 1244.7,259.5 1223.7,270.2C1214.4,274.9 1199.6,277.0 1189.5,275.0ZM1370.5,106.9C1377.1,103.5 1380.8,100.2 1383.7,95.2C1386.1,91.1 1386.5,89.4 1386.5,82.5C1386.5,73.4 1385.0,69.3 1379.2,63.4C1365.4,49.2 1340.1,52.9 1331.5,70.5C1323.5,86.8 1333.0,104.4 1352.5,109.4C1356.4,110.4 1366.5,109.0 1370.5,106.9Z"/></symbol>
+</svg>
+
+<nav>
+<div class="wrap" style="padding-inline:max(5vw,16px)">
+<a href="#inicio" aria-label="Arubit, inicio"><svg class="logo" viewBox="0 0 1506 285" role="img"><use href="#lg"/></svg></a>
+<div class="links" id="slinks">
+<a href="#servicios">Servicios</a><a href="#proceso">Proceso</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a>
+</div>
+<a class="navcta" href="#contacto">Hablemos</a>
+</div>
+</nav>
+
+<main id="v-sitio">
+<section class="band dark" id="inicio">
+<div class="wrap hero">
+<div>
+<h1>Construimos el software que hace avanzar tu negocio</h1>
+<p class="lead">En Arubit diseñamos y desarrollamos aplicaciones web, móviles y sistemas a medida. Código limpio, entregas frecuentes y un equipo que habla claro desde el primer día.</p>
+<div class="cta">
+<a class="btn p" href="#contacto">Cuéntanos tu proyecto</a>
+<a class="btn g" href="#servicios">Ver servicios</a>
+</div>
+<div class="facts">
+<div><b>Web y móvil</b>Un solo equipo</div>
+<div><b>Entregas cada 2 semanas</b>Ves avances reales</div>
+<div><b>Código tuyo</b>Sin ataduras</div>
+</div>
+</div>
+<div class="art" aria-label="Ilustración: ventana de código y app móvil enmarcadas por los corchetes de Arubit" role="img">
+<svg viewBox="0 0 338 268"><use href="#ic"/></svg>
+<div class="win">
+<div class="bar"><i></i><i></i><i></i><span>proyecto.ts</span></div>
+<pre><span class="k">const</span> proyecto = <span class="k">await</span> <span class="f">arubit</span>.crear({
+  cliente: <span class="s">"tu empresa"</span>,
+  plataformas: [<span class="s">"web"</span>, <span class="s">"móvil"</span>],
+  entregas: <span class="s">"cada sprint"</span>,
+});
+
+<span class="k">await</span> proyecto.<span class="f">lanzar</span>();
+<span class="c">// listo para producción</span></pre>
+</div>
+<div class="phone">
+<small>Pedidos de hoy</small>
+<b>128</b>
+<div class="bars"><i style="height:40%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:80%"></i><i style="height:66%"></i><i style="height:100%"></i></div>
+<div class="row"><span>Entregados</span><span>96</span></div>
+<div class="row"><span>En camino</span><span>32</span></div>
+</div>
+<div class="chip">Deploy completado</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="servicios">
+<div class="wrap">
+<div class="head">
+<div><div class="tag">Servicios</div><h2>Del boceto a producción, con un solo equipo</h2></div>
+<p class="lead">Te acompañamos en todo el ciclo: entendemos el problema, diseñamos la solución, la construimos y la mantenemos funcionando.</p>
+</div>
+<div class="grid3" id="svcs"></div>
+</div>
+</section>
+
+<section class="band dark" id="proceso">
+<div class="wrap">
+<div class="head">
+<div><div class="tag" style="color:#a5a5ad">Proceso</div><h2>Un método claro, sin sorpresas</h2></div>
+<p class="lead" style="color:#b9b9c0">Trabajamos en ciclos cortos. Siempre sabes qué estamos haciendo, qué viene después y cuánto falta.</p>
+</div>
+<div class="steps" id="steps"></div>
+</div>
+</section>
+
+<section class="band" id="proyectos">
+<div class="wrap">
+<div class="head">
+<div><div class="tag">Proyectos</div><h2>Software que ya está trabajando</h2></div>
+<p class="lead">Productos digitales pensados para el día a día de quienes los usan: rápidos, claros y fáciles de mantener.</p>
+</div>
+<div class="proj" id="projs"></div>
+<p class="note">Proyectos de ejemplo para la maqueta: reemplázalos por casos reales de Arubit.</p>
+</div>
+</section>
+
+<section class="band con">
+<div class="wrap">
+<div class="tag">Tecnologías</div>
+<div class="stack-row" id="stackrow"></div>
+</div>
+</section>
+
+<section class="band dark" id="contacto">
+<div class="wrap ct">
+<div>
+<div class="tag" style="color:#a5a5ad">Contacto</div>
+<h2>¿Tienes una idea? Hablemos</h2>
+<p class="lead">Cuéntanos qué necesitas y te respondemos con próximos pasos concretos, sin compromiso.</p>
+<div class="ways">
+<div><small>Correo</small><b>hola@arubit.com</b></div>
+<div><small>WhatsApp</small><b>+00 555 0123</b></div>
+<div><small>Horario</small><b>Lunes a viernes, 9:00 a 18:00</b></div>
+</div>
+<p class="note" style="color:#8b8b94">Datos de contacto de ejemplo.</p>
+</div>
+<form id="f" novalidate>
+<div class="two">
+<label for="fn">Nombre<input id="fn" name="nombre" autocomplete="name" placeholder="Tu nombre"></label>
+<label for="fe">Correo<input id="fe" name="correo" type="email" autocomplete="email" placeholder="tu@empresa.com"></label>
+</div>
+<label for="fc">Empresa<input id="fc" name="empresa" autocomplete="organization" placeholder="Nombre de tu empresa"></label>
+<div style="display:grid;gap:8px"><span style="font:500 14px var(--b);color:#c4c4cb">¿Qué necesitas?</span>
+<div class="chips" id="need"></div></div>
+<label for="fp">Presupuesto aproximado<select id="fp" name="presupuesto"><option>Aún no lo sé</option><option>Menos de 5.000 USD</option><option>5.000 a 15.000 USD</option><option>15.000 a 40.000 USD</option><option>Más de 40.000 USD</option></select></label>
+<label for="fm">Cuéntanos del proyecto<textarea id="fm" name="mensaje" placeholder="Qué problema quieres resolver, para quién y para cuándo"></textarea></label>
+<button class="btn p" type="submit" style="justify-self:start">Enviar mensaje</button>
+<p id="ok" role="status"></p>
+</form>
+</div>
+</section>
+</main>
+
+
+
+<footer class="band dark" style="padding-block:40px">
+<div class="wrap">
+<svg class="logo" viewBox="0 0 1506 285" role="img" aria-label="Arubit"><use href="#lg"/></svg>
+<nav aria-label="Pie"><a href="#servicios">Servicios</a><a href="#proceso">Proceso</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a></nav>
+<span>© 2026 Arubit. Desarrollo de software.</span>
+</div>
+</footer>
+
+<script>
+{
+const I={
+web:'<rect x="4" y="8" width="40" height="30" rx="5"/><path d="M4 16h40M18 44h12M24 38v6"/><path d="M17 24l-4 4 4 4M31 24l4 4-4 4"/>',
+mov:'<rect x="13" y="3" width="22" height="42" rx="5"/><path d="M21 39h6"/><path d="M19 14h10M19 20h10M19 26h6"/>',
+sis:'<rect x="5" y="5" width="16" height="16" rx="3"/><rect x="27" y="5" width="16" height="16" rx="3"/><rect x="5" y="27" width="16" height="16" rx="3"/><rect x="27" y="27" width="16" height="16" rx="3" fill="currentColor"/>',
+api:'<circle cx="10" cy="24" r="5"/><circle cx="38" cy="10" r="5"/><circle cx="38" cy="38" r="5"/><path d="M15 22l18-10M15 26l18 10"/>',
+nube:'<path d="M14 36h22a9 9 0 0 0 0-18 12 12 0 0 0-23 3 7.5 7.5 0 0 0 1 15z"/><path d="M24 26v14M19 31l5-5 5 5"/>',
+sop:'<path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z"/><path d="M17 24l5 5 9-10"/>'
+};
+const svcs=[
+['web','Desarrollo web','Sitios, plataformas y aplicaciones web rápidas, seguras y fáciles de administrar.',['Plataformas','E-commerce','Portales']],
+['mov','Apps móviles','Aplicaciones para iOS y Android con una sola base de código y experiencia nativa.',['iOS','Android','Multiplataforma']],
+['sis','Software a medida','Sistemas internos que ordenan tu operación: inventarios, ventas, reservas o lo que tu negocio necesite.',['ERP ligero','CRM','Paneles']],
+['api','Integraciones y APIs','Conectamos tus herramientas para que los datos fluyan sin copiar y pegar.',['Pagos','Facturación','APIs propias']],
+['nube','Nube y DevOps','Infraestructura en la nube, despliegues automáticos y monitoreo para que todo siga en línea.',['AWS','CI/CD','Monitoreo']],
+['sop','Mantenimiento y soporte','Actualizaciones, mejoras continuas y atención cuando algo necesita ajustarse.',['Soporte','Mejoras','Seguridad']]
+];
+document.getElementById('svcs').innerHTML=svcs.map(s=>`<article class="svc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${I[s[0]]}</svg><h3>${s[1]}</h3><p>${s[2]}</p><ul>${s[3].map(t=>`<li>${t}</li>`).join('')}</ul></article>`).join('');
+
+const steps=[
+['Descubrir','Escuchamos, entendemos tu negocio y definimos juntos qué construir primero.','Entregable: alcance y plan'],
+['Diseñar','Prototipos navegables y diseño de interfaz que validas antes de escribir código.','Entregable: prototipo aprobado'],
+['Desarrollar','Construimos en sprints de dos semanas y te mostramos cada avance funcionando.','Entregable: versiones de prueba'],
+['Lanzar y crecer','Publicamos, medimos y seguimos mejorando el producto contigo.','Entregable: producto en vivo']
+];
+document.getElementById('steps').innerHTML=steps.map((s,i)=>`<div class="step"><div class="n">[${i+1}]</div><h3>${s[0]}</h3><p>${s[1]}</p><em>${s[2]}</em></div>`).join('');
+
+const ui={
+cal:'<div class="t"><span>Agenda</span><span style="color:#2b50ff">Hoy</span></div><div class="cells"><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i></div><div class="ln" style="width:80%"></div><div class="ln" style="width:55%"></div>',
+ord:'<div class="t"><span>Tu pedido</span><span>3 items</span></div><div class="ln"></div><div class="ln" style="width:70%"></div><div class="ln" style="width:85%"></div><div style="background:#2b50ff;color:#fff;border-radius:8px;padding:9px;font:600 12px var(--h);text-align:center">Confirmar pedido</div>',
+inv:'<div class="t"><span>Inventario</span><span style="color:#2b50ff">Stock</span></div><div style="display:flex;align-items:end;gap:5px;height:60px"><i style="flex:1;height:50%;background:#c9d3ff;border-radius:3px"></i><i style="flex:1;height:80%;background:#2b50ff;border-radius:3px"></i><i style="flex:1;height:35%;background:#c9d3ff;border-radius:3px"></i><i style="flex:1;height:65%;background:#2b50ff;border-radius:3px"></i><i style="flex:1;height:90%;background:#c9d3ff;border-radius:3px"></i></div><div class="ln" style="width:60%"></div>'
+};
+const projs=[
+['cal','#2b50ff','Reservas para clínicas','Agenda en línea, recordatorios automáticos y panel para recepción.',['Web','Panel interno']],
+['ord','#0e0e10','App de pedidos para restaurantes','Menú digital, pedidos para llevar y seguimiento de entregas en tiempo real.',['iOS','Android']],
+['inv','#c9c9c2','Inventario para distribuidora','Control de stock en varias bodegas, alertas de reposición y reportes.',['Software a medida','API']]
+];
+document.getElementById('projs').innerHTML=projs.map(p=>`<article class="pc"><div class="shot" style="background:${p[1]}"><div class="ui">${ui[p[0]]}</div></div><h3>${p[2]}</h3><p>${p[3]}</p><div class="meta">${p[4].map(t=>`<span>${t}</span>`).join('')}</div></article>`).join('');
+
+document.getElementById('stackrow').innerHTML=['React','Next.js','Node.js','Python','Flutter','PostgreSQL','AWS','Docker'].map(t=>`<span>${t}</span>`).join('');
+
+const needs=['Sitio o plataforma web','App móvil','Sistema a medida','Integración','Otro'];
+const nd=document.getElementById('need');
+nd.innerHTML=needs.map((n,i)=>`<button type="button" id="nd${i}" aria-pressed="false">${n}</button>`).join('');
+nd.addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
+document.getElementById('f').addEventListener('submit',e=>{
+e.preventDefault();
+const ok=document.getElementById('ok');
+const n=document.getElementById('fn').value.trim(),m=document.getElementById('fe').value.trim();
+if(!n||!/.+@.+\..+/.test(m)){ok.style.color='#ffb4b4';ok.textContent='Escribe tu nombre y un correo válido.';return}
+ok.style.color='#b9f0c9';
+ok.textContent='Gracias, '+n+'. El formulario todavía no está conectado: por ahora escríbenos directamente al correo o por WhatsApp.';
+});
+
+
+}
+</script>
+</body>
+</html>

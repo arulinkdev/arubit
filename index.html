@@ -200,30 +200,6 @@ body.menu{overflow:hidden}
 .card-w{background:var(--tinta);border-radius:26px;padding:clamp(24px,3vw,40px)}
 .card-w h3{margin-bottom:28px;font-size:26px}
 
-/* opiniones */
-.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
-.op-old{margin:0;border:1.5px dashed var(--line);border-radius:20px;padding:28px;display:grid;gap:18px;background:var(--card)}
-.op blockquote{margin:0;font:600 19px/1.4 var(--h);color:var(--mute)}
-.op blockquote::before{content:"“";display:block;font:800 54px/.7 var(--h);color:var(--acc)}
-.op figcaption{font-size:14px;color:var(--mute)}
-
-
-/* opiniones */
-.tst{display:grid;gap:18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.trk{display:flex;gap:18px;width:max-content;animation:mq 60s linear infinite}
-.trk.rev{animation-direction:reverse;animation-duration:70s}
-.tst:hover .trk{animation-play-state:paused}
-.tc{width:min(82vw,400px);flex:none;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;display:grid;gap:16px;align-content:space-between;transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
-.tc:hover{transform:translateY(-4px) rotate(-.4deg);border-color:var(--acc);box-shadow:0 24px 40px -28px #1f44e080}
-.tc .st{color:#ffb020;letter-spacing:2px;font-size:15px}
-.tc q{font:500 17px/1.5 var(--b);quotes:"“" "”"}
-.tc .who{display:flex;align-items:center;gap:12px}
-.tc .av{flex:none;width:48px;height:48px;border-radius:50%;overflow:hidden;background:var(--soft)}
-.tc .av svg{width:100%;height:100%}
-.tc b{display:block;font:600 16px var(--h)}.tc small{color:var(--mute);font-size:13.5px}
-.tc .app{margin-left:auto;font:600 12.5px var(--h);padding:6px 10px;border-radius:999px;background:var(--soft);color:var(--acc);white-space:nowrap}
-.tc .ex{font:600 11.5px var(--h);color:var(--mute);border:1px dashed var(--line);border-radius:999px;padding:3px 8px;justify-self:start}
-
 /* faq */
 .faq{display:grid;gap:10px}
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;transition:border-color .25s,box-shadow .25s}
@@ -384,14 +360,14 @@ footer a{text-decoration:none;transition:color .2s}footer a:hover{color:#fff}
 <div class="wrap">
 <a href="#inicio" aria-label="Arubit, inicio"><svg class="logo" viewBox="0 0 1506 285" role="img" aria-label="Arubit"><use href="#lg"/></svg></a>
 <nav class="links" id="links" aria-label="Principal"><span class="ind" id="ind" aria-hidden="true"></span>
-<a href="#nosotros">Nosotros</a><a href="#apps">Apps</a><a href="#tu-negocio">Para tu negocio</a><a href="#opiniones">Opiniones</a><a href="#contacto">Contacto</a>
+<a href="#nosotros">Nosotros</a><a href="#apps">Apps</a><a href="#tu-negocio">Para tu negocio</a><a href="#contacto">Contacto</a>
 </nav>
 <a class="btn sm hcta" href="https://wa.me/593969304697?text=Hola%20Arubit%2C%20quiero%20saber%20m%C3%A1s">Hablemos <span class="ar" aria-hidden="true">→</span></a>
 <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnu"><span></span><span></span><span></span></button>
 </div>
 </header>
 <nav class="mnu" id="mnu" aria-label="Menú">
-<a href="#nosotros"><small>[01]</small>Nosotros</a><a href="#apps"><small>[02]</small>Apps</a><a href="#tu-negocio"><small>[03]</small>Para tu negocio</a><a href="#opiniones"><small>[04]</small>Opiniones</a><a href="#contacto"><small>[05]</small>Contacto</a>
+<a href="#nosotros"><small>[01]</small>Nosotros</a><a href="#apps"><small>[02]</small>Apps</a><a href="#tu-negocio"><small>[03]</small>Para tu negocio</a><a href="#contacto"><small>[04]</small>Contacto</a>
 <a class="btn wa" href="https://wa.me/593969304697?text=Hola%20Arubit%2C%20quiero%20saber%20m%C3%A1s">Escríbenos por WhatsApp</a>
 </nav>
 
@@ -462,11 +438,9 @@ footer a{text-decoration:none;transition:color .2s}footer a:hover{color:#fff}
 <div class="wrap">
 <div class="head">
 <div><div class="tag rv">Nuestras apps</div><h2 class="rv d1">Software y apps hechos por Arubit</h2></div>
-<p class="lead rv d2">Productos propios, creados por nuestro equipo. Elige una, mira sus planes y nosotros te ayudamos a instalarla y ponerla en marcha.</p>
+<p class="lead rv d2">Productos propios, creados por nuestro equipo. Elige una y nosotros te ayudamos a instalarla y ponerla en marcha.</p>
 </div>
 <div id="feat"></div>
-<div class="more" id="more"></div>
-<p class="note">Stokia, Agendio, Pedixo y Clientra son nombres de ejemplo, y todos los precios son de ejemplo para la maqueta.</p>
 </div>
 </section>
 
@@ -475,7 +449,7 @@ footer a{text-decoration:none;transition:color .2s}footer a:hover{color:#fff}
 <div>
 <div class="tag rv">Encuentra tu app</div>
 <h2 class="rv d1">¿Qué negocio tienes?</h2>
-<p class="lead rv d2" style="margin-top:20px">Elige tu tipo de negocio y te mostramos las apps de Arubit que más te ayudan.</p>
+<p class="lead rv d2" style="margin-top:20px">Elige tu tipo de negocio y te mostramos la app de Arubit que más te ayuda.</p>
 <div class="tabs rv d2" id="tabs" role="tablist" aria-label="Tipo de negocio"></div>
 <p class="note rv d3">¿No ves tu negocio? <a href="https://wa.me/593969304697?text=Hola%20Arubit%2C%20quiero%20saber%20m%C3%A1s" style="color:var(--acc);font-weight:600">Cuéntanos por WhatsApp</a> y te recomendamos.</p>
 </div>
@@ -504,17 +478,6 @@ footer a{text-decoration:none;transition:color .2s}footer a:hover{color:#fff}
 </div>
 </section>
 
-<section class="band" id="opiniones" style="overflow:hidden">
-<div class="wrap">
-<div class="head">
-<div><div class="tag rv">Opiniones</div><h2 class="rv d1">Lo que dicen quienes usan nuestras apps</h2></div>
-<p class="lead rv d2">Dueños de negocios, doctores y equipos que trabajan todos los días con Chastap, Odontova y nuestras herramientas.</p>
-</div>
-</div>
-<div class="tst" aria-label="Opiniones de ejemplo"><div class="trk" id="trk1"></div><div class="trk rev" id="trk2"></div></div>
-<div class="wrap"><p class="note">Opiniones y nombres de ejemplo para la maqueta: reemplázalos por opiniones reales de clientes antes de publicar el sitio.</p></div>
-</section>
-
 <section class="band" id="preguntas" style="padding-top:0">
 <div class="wrap fq">
 <div><div class="tag rv">Preguntas</div><h2 class="rv d1">Preguntas frecuentes</h2><p class="lead rv d2" style="margin-top:20px">¿Tienes otra duda? Escríbenos y te respondemos.</p><a class="btn ln rv d3" href="https://wa.me/593969304697?text=Hola%20Arubit%2C%20quiero%20saber%20m%C3%A1s" style="margin-top:28px">Preguntar por WhatsApp</a></div>
@@ -529,22 +492,18 @@ footer a{text-decoration:none;transition:color .2s}footer a:hover{color:#fff}
 <h2 class="rv d1">Hablemos de tu negocio o de tu próximo proyecto</h2>
 <p class="lead rv d2" style="margin-top:20px">Cuéntanos qué necesitas: te mostramos la app que mejor te ayuda o conversamos sobre la idea que tienes en mente.</p>
 <div class="ways rv d2">
-<div><small>Correo</small><b>hola@arubit.com</b></div>
 <div><small>WhatsApp</small><b><a href="https://wa.me/593969304697?text=Hola%20Arubit%2C%20quiero%20saber%20m%C3%A1s">096 930 4697</a></b></div>
-<div><small>Horario</small><b>Lunes a viernes, 9:00 a 18:00</b></div>
 </div>
 <a class="btn wa rv d3" href="https://wa.me/593969304697?text=Hola%20Arubit%2C%20quiero%20saber%20m%C3%A1s">Escríbenos por WhatsApp <span class="ar" aria-hidden="true">→</span></a>
-<p class="note" style="color:#8592bf">Correo y horario de ejemplo.</p>
 </div>
 <form id="f" class="rv d1" novalidate>
 <div class="two">
 <label for="fn">Nombre<input id="fn" name="nombre" autocomplete="name" placeholder="Tu nombre"></label>
-<label for="fe">Correo<input id="fe" name="correo" type="email" autocomplete="email" placeholder="tu@correo.com"></label>
-</div>
 <label for="fc">Negocio o empresa<input id="fc" name="empresa" autocomplete="organization" placeholder="Nombre de tu negocio"></label>
+</div>
 <div class="lb"><span>¿Qué te interesa?</span><div class="chips" id="need"></div></div>
 <label for="fm">Cuéntanos un poco más<textarea id="fm" name="mensaje" placeholder="A qué se dedica tu negocio y qué te gustaría resolver"></textarea></label>
-<button class="btn" type="submit" style="justify-self:start">Enviar mensaje <span class="ar" aria-hidden="true">→</span></button>
+<button class="btn" type="submit" style="justify-self:start">Enviar por WhatsApp <span class="ar" aria-hidden="true">→</span></button>
 <p id="ok" role="status"></p>
 </form>
 </div>
@@ -555,7 +514,7 @@ footer a{text-decoration:none;transition:color .2s}footer a:hover{color:#fff}
 <div class="wrap fbig"><svg class="mega rv" viewBox="0 0 1506 285" role="img" aria-label="Arubit"><use href="#lg"/></svg><p class="rv d1">Hacemos simple el software y lo digital.</p></div>
 <div class="wrap">
 <svg class="logo" viewBox="0 0 1506 285" role="img" aria-label="Arubit"><use href="#lg"/></svg>
-<nav aria-label="Pie"><a href="#nosotros">Nosotros</a><a href="#apps">Apps</a><a href="#tu-negocio">Para tu negocio</a><a href="#opiniones">Opiniones</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a></nav>
+<nav aria-label="Pie"><a href="#nosotros">Nosotros</a><a href="#apps">Apps</a><a href="#tu-negocio">Para tu negocio</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a></nav>
 <span>© 2027 Chasquibit S.A.S. · Arubit es una marca de Chasquibit S.A.S.<br>
 RUC 0195089477001 · Calle Cuenca 001 y Vázquez Correa, Gualaceo, Azuay, Ecuador<br>
 <span lang="en">Arubit is a brand of Chasquibit S.A.S. (Ecuador).</span></span>
@@ -563,8 +522,6 @@ RUC 0195089477001 · Calle Cuenca 001 y Vázquez Correa, Gualaceo, Azuay, Ecuado
 </footer>
 
 <a class="waf" href="https://wa.me/593969304697?text=Hola%20Arubit%2C%20quiero%20saber%20m%C3%A1s" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg><span>WhatsApp</span></a>
-
-<dialog id="dlg" class="dlg" aria-labelledby="dname"><div class="dbox"><div class="dtop"><div class="dhead" id="dhead"></div><button type="button" id="dclose" class="dx" aria-label="Cerrar">×</button></div><div class="plans" id="plans"></div><p class="note">Planes y precios de ejemplo para la maqueta: reemplázalos por los reales de cada app.</p></div></dialog>
 
 <script>
 {
@@ -625,21 +582,16 @@ const pills=[
 document.getElementById('pills').innerHTML=pills.map((p,i)=>`<article class="pc rv${i?' d'+Math.min(i,3):''}"><div class="ico">${ic(p[0])}</div><h3>${p[1]}</h3><p>${p[2]}</p></article>`).join('');
 
 const apps=[
-['diente','Odontova',35,'Para consultorios de odontología: agenda de citas, historia clínica de cada paciente, odontograma y cobros en un solo lugar.'],
-['caja','Chastap',25,'Para vender más rápido: cobra, entrega comprobantes y mira cuánto vendiste hoy.'],
-['caja2','Stokia',25,'Sabe qué tienes, qué se vende más y qué se está acabando.'],
-['cal','Agendio',19,'Tus clientes reservan y reciben un recordatorio por WhatsApp.'],
-['bolsa','Pedixo',29,'Recibe pedidos desde un catálogo en línea y sigue cada entrega.'],
-['grupo','Clientra',19,'Todos tus clientes en una lista: qué compraron y cuándo volver a llamarlos.']
+['diente','Odontova','Para consultorios de odontología: agenda de citas, historia clínica de cada paciente, odontograma y cobros en un solo lugar.'],
+['caja','Chastap','Para vender más rápido: cobra, entrega comprobantes y mira cuánto vendiste hoy.']
 ];
 const feat=[
 [1,'Ventas','Cobra en segundos y conoce tus números','Chastap es nuestra app de ventas. Pensada para tiendas, restaurantes y minimarkets que quieren dejar el cuaderno atrás.',['Cobro rápido con comprobante','Ventas del día y de la semana','Fácil para todo tu equipo'],'a',document.querySelector('.f1 .pos').outerHTML,'Venta #1042','tienda','¡Venta registrada!'],
 [0,'Odontología','Tu consultorio dental, en orden','Odontova reúne la agenda, la historia clínica y el odontograma de cada paciente para que dediques tu tiempo a atender.',['Agenda con recordatorios','Historia clínica y odontograma','Cobros y saldos por paciente'],'b',document.querySelector('.f2 .odo').outerHTML,'Hoy','dentista','Cita confirmada ✓']
 ];
-document.getElementById('feat').innerHTML=feat.map((f,i)=>{const a=apps[f[0]];return `<div class="show${i%2?' rev':''}"><div class="rv"><span class="kind">${ic(a[0])}${f[1]}</span><h3>${a[1]}</h3><p class="big" style="font-size:clamp(22px,2.4vw,28px);margin-bottom:14px">${f[2]}</p><p class="lead">${f[3]}</p><ul class="chk">${f[4].map(x=>`<li><div><b>${x}</b></div></li>`).join('')}</ul><div class="acts"><span class="from">Desde <b>$${a[2]}</b> al mes</span><button class="btn" type="button" data-app="${f[0]}">Ver planes y precios <span class="ar" aria-hidden="true">→</span></button><a class="lk" href="${waMsg('Hola Arubit, quiero una demo de '+a[1])}">Pedir demo <span class="ar" aria-hidden="true">→</span></a></div></div><div class="sv ${f[5]} rv d1"><svg class="peek" viewBox="0 0 200 240" aria-hidden="true">${person(P[f[8]])}</svg><span class="bub">${f[9]}</span><div class="fl"><div class="bar"><i></i><i></i><i></i><b>${a[1]}</b><small>${f[7]}</small></div>${f[6]}</div></div></div>`}).join('');
-document.getElementById('more').innerHTML=apps.slice(2).map((a,j)=>`<article class="mc rv${j?' d'+Math.min(j,3):''}"><div class="ico">${ic(a[0])}</div><h3>${a[1]}</h3><p>${a[3]}</p><div class="ft"><span>Desde <b>$${a[2]}</b>/mes</span><button class="lk" type="button" data-app="${j+2}">Ver planes <span class="ar" aria-hidden="true">→</span></button></div></article>`).join('');
+document.getElementById('feat').innerHTML=feat.map((f,i)=>{const a=apps[f[0]];return `<div class="show${i%2?' rev':''}" id="app-${f[0]}"><div class="rv"><span class="kind">${ic(a[0])}${f[1]}</span><h3>${a[1]}</h3><p class="big" style="font-size:clamp(22px,2.4vw,28px);margin-bottom:14px">${f[2]}</p><p class="lead">${f[3]}</p><ul class="chk">${f[4].map(x=>`<li><div><b>${x}</b></div></li>`).join('')}</ul><div class="acts"><a class="btn" href="${waMsg('Hola Arubit, quiero saber el precio de '+a[1])}">Consúltanos por WhatsApp <span class="ar" aria-hidden="true">→</span></a><a class="lk" href="${waMsg('Hola Arubit, quiero una demo de '+a[1])}">Pedir demo <span class="ar" aria-hidden="true">→</span></a></div></div><div class="sv ${f[5]} rv d1"><svg class="peek" viewBox="0 0 200 240" aria-hidden="true">${person(P[f[8]])}</svg><span class="bub">${f[9]}</span><div class="fl"><div class="bar"><i></i><i></i><i></i><b>${a[1]}</b><small>${f[7]}</small></div>${f[6]}</div></div></div>`}).join('');
 
-const bens=[['caja','Cobra y controla tus ventas'],['cal','Agenda citas con recordatorios'],['caja2','Sabe qué tienes y qué se acaba'],['grupo','Ten a tus clientes a la mano'],['chat','Ayuda por WhatsApp'],['apoyo','Una app que se adapta a ti']];
+const bens=[['caja','Cobra y controla tus ventas'],['cal','Agenda citas con recordatorios'],['chat','Ayuda por WhatsApp'],['apoyo','Una app que se adapta a ti']];
 document.getElementById('bens').innerHTML=bens.map((b,i)=>`<div class="ben rv${i%3?' d'+(i%3):''}">${ic(b[0])}<b>${b[1]}</b></div>`).join('');
 
 const faq=[
@@ -648,32 +600,21 @@ const faq=[
 ['¿Tengo que instalar algo?','Sí, las apps se instalan en tus equipos. No te preocupes: nosotros las instalamos y las dejamos configuradas por ti.'],
 ['¿Cuánto tarda en estar listo?','Depende de cuántos datos haya que cargar. Te damos una fecha clara antes de empezar.'],
 ['¿Qué pasa si tengo un problema?','Nos escribes por WhatsApp y te ayudamos.'],
-['¿Puedo empezar con una sola app?','Sí. Empiezas con la que más necesitas y sumas otras cuando quieras.']
+['¿Puedo empezar con una sola app?','Sí. Empiezas con la que más necesitas.']
 ];
 document.getElementById('faq').innerHTML=faq.map((f,i)=>`<details${i?'':' open'}><summary>${f[0]}<i aria-hidden="true"></i></summary><p>${f[1]}</p></details>`).join('');
 
-const tiers=[
-['Básico',1,'Para empezar.',['Hasta 2 usuarios','Instalación y configuración','Ayuda por WhatsApp'],0],
-['Profesional',2,'El más elegido.',['Hasta 10 usuarios','Instalación y configuración','Carga de tus datos','Capacitación para tu equipo','Ayuda por WhatsApp'],1],
-['Empresa',3.4,'Para negocios con más movimiento.',['Usuarios sin límite','Varias sucursales','Capacitación para tu equipo','Ayuda prioritaria'],0]
-];
-const dlg=document.getElementById('dlg');
-const openApp=i=>{const a=apps[i];
-document.getElementById('dhead').innerHTML=`<div class="ico">${ic(a[0])}</div><div><h2 id="dname">${a[1]}</h2><p>${a[3]}</p></div>`;
-document.getElementById('plans').innerHTML=tiers.map(t=>`<article class="plan${t[4]?' top':''}">${t[4]?'<span class="badge">Recomendado</span>':''}<h3>${t[0]}</h3><p>${t[2]}</p><div class="price"><b>$${Math.round(a[2]*t[1])}</b> al mes</div><ul>${t[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${t[4]?'':'ln'}" href="${waMsg('Hola Arubit, me interesa '+a[1]+' en el plan '+t[0])}">Lo quiero</a></article>`).join('');
-if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-app]');if(b)openApp(+b.dataset.app)});
-document.getElementById('dclose').addEventListener('click',()=>dlg.close());
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-
-const needs=['Chastap','Odontova','Otra app de Arubit','Un proyecto nuevo','Aún no sé'];
+const needs=['Chastap','Odontova','Un proyecto nuevo','Aún no sé'];
 const nd=document.getElementById('need');
 nd.innerHTML=needs.map((n,i)=>`<button type="button" id="nd${i}" aria-pressed="false">${n}</button>`).join('');
 nd.addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
-const ok=document.getElementById('ok'),n=document.getElementById('fn').value.trim(),m=document.getElementById('fe').value.trim();
-if(!n||!/.+@.+\..+/.test(m)){ok.style.color='#ffb4b4';ok.textContent='Escribe tu nombre y un correo válido.';return}
-ok.style.color='#b9f0c9';ok.textContent='Gracias, '+n+'. El formulario todavía no está conectado: por ahora escríbenos por WhatsApp o al correo.';});
+const ok=document.getElementById('ok'),v=id=>document.getElementById(id).value.trim(),n=v('fn');
+if(!n){ok.style.color='#ffb4b4';ok.textContent='Escribe tu nombre para continuar.';document.getElementById('fn').focus();return}
+const pick=[...nd.querySelectorAll('[aria-pressed=true]')].map(b=>b.textContent).join(', ');
+const url=waMsg(['Hola Arubit, soy '+n+'.',v('fc')&&'Negocio: '+v('fc'),pick&&'Me interesa: '+pick,v('fm')].filter(Boolean).join('\n'));
+ok.style.color='#b9f0c9';ok.innerHTML='Abrimos WhatsApp con tu mensaje listo: solo toca enviar. Si no se abrió, <a style="color:inherit">ábrelo aquí</a>.';ok.querySelector('a').href=url;
+window.open(url,'_blank','noopener');});
 
 const hd=document.getElementById('top'),bg=document.getElementById('burger'),ind=document.getElementById('ind'),lk=document.getElementById('links');
 let lastY=scrollY;
@@ -686,7 +627,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 const moveInd=a=>{if(!a){ind.style.opacity=0;return}ind.style.opacity=1;ind.style.width=a.offsetWidth+'px';ind.style.transform=`translateX(${a.offsetLeft}px)`};
 const navA=[...lk.querySelectorAll('a')];
 const secObs=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){const a=navA.find(n=>n.hash==='#'+x.target.id);navA.forEach(n=>n.classList.toggle('act',n===a));moveInd(a)}}),{rootMargin:'-45% 0px -50% 0px'});
-['inicio','nosotros','apps','tu-negocio','negocio','opiniones','preguntas','contacto'].forEach(id=>{const el=document.getElementById(id);if(el)secObs.observe(el)});
+['inicio','nosotros','apps','tu-negocio','negocio','preguntas','contacto'].forEach(id=>{const el=document.getElementById(id);if(el)secObs.observe(el)});
 lk.addEventListener('pointerover',e=>{const a=e.target.closest('a');if(a)moveInd(a)});
 lk.addEventListener('pointerleave',()=>moveInd(lk.querySelector('a.act')));
 const rvObs=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');rvObs.unobserve(x.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
@@ -708,15 +649,14 @@ ${fig('dev3',318,150,.95,'tw')}
 
 /* selector de negocio */
 const biz=[
-{id:'dental',n:'Consultorio dental',i:'diente',p:'dentista',apps:[0,3],t:'Odontova ordena tu consultorio',d:'Agenda, historia clínica y odontograma de cada paciente, con recordatorios para que nadie falte a su cita.',props:`<g class="tw"><rect x="330" y="46" width="130" height="86" rx="16" fill="#fff"/><path d="M372 66c-10 0-16 6-16 16 0 9 5 13 6 22 1 7 3 14 7 14s4-9 6-14c1-4 3-7 7-7s6 3 7 7c2 5 2 14 6 14s6-7 7-14c1-9 6-13 6-22 0-10-6-16-16-16-6 0-9 3-12 3s-6-3-12-3z" fill="#eef1ff" stroke="#1f44e0" stroke-width="4"/></g><rect x="40" y="40" width="70" height="70" rx="35" fill="#ffffff14"/>`},
-{id:'tienda',n:'Tienda o minimarket',i:'caja',p:'tienda',apps:[1,2],t:'Chastap y Stokia para vender sin parar',d:'Cobra rápido con Chastap y deja que Stokia te avise cuando algo se está acabando.',props:`<g opacity=".9"><rect x="300" y="40" width="180" height="12" rx="4" fill="#ffffff30"/><rect x="300" y="110" width="180" height="12" rx="4" fill="#ffffff30"/><rect x="310" y="60" width="26" height="50" rx="5" fill="#38c6f4"/><rect x="342" y="72" width="22" height="38" rx="5" fill="#fff"/><rect x="370" y="56" width="30" height="54" rx="5" fill="#8f6bff"/><rect x="406" y="68" width="24" height="42" rx="5" fill="#ffd166"/><rect x="436" y="62" width="30" height="48" rx="5" fill="#fff"/></g>`},
-{id:'resto',n:'Restaurante',i:'bolsa',p:'chef',apps:[1,4],t:'Chastap y Pedixo para tu cocina',d:'Recibe pedidos para llevar con Pedixo y cóbralos en segundos con Chastap.',props:`<g class="tw"><circle cx="400" cy="90" r="50" fill="#fff"/><circle cx="400" cy="90" r="34" fill="#eef1ff"/><circle cx="388" cy="84" r="10" fill="#ffd166"/><circle cx="410" cy="96" r="8" fill="#38c6f4"/><circle cx="404" cy="76" r="6" fill="#ff7a7a"/></g>`},
-{id:'salon',n:'Salón o spa',i:'cal',p:'salon',apps:[3,5],t:'Agendio y Clientra para que vuelvan',d:'Tus clientes reservan solos con Agendio y Clientra te recuerda cuándo invitarlos de nuevo.',props:`<g class="tw"><ellipse cx="400" cy="92" rx="56" ry="66" fill="#ffffff22" stroke="#fff" stroke-width="6"/><path d="M380 70l40 40M420 70l-40 40" stroke="#38c6f4" stroke-width="6" stroke-linecap="round"/><circle cx="376" cy="114" r="9" fill="none" stroke="#38c6f4" stroke-width="5"/><circle cx="424" cy="114" r="9" fill="none" stroke="#38c6f4" stroke-width="5"/></g>`}
+{id:'dental',n:'Consultorio dental',i:'diente',p:'dentista',app:0,t:'Odontova ordena tu consultorio',d:'Agenda, historia clínica y odontograma de cada paciente, con recordatorios para que nadie falte a su cita.',props:`<g class="tw"><rect x="330" y="46" width="130" height="86" rx="16" fill="#fff"/><path d="M372 66c-10 0-16 6-16 16 0 9 5 13 6 22 1 7 3 14 7 14s4-9 6-14c1-4 3-7 7-7s6 3 7 7c2 5 2 14 6 14s6-7 7-14c1-9 6-13 6-22 0-10-6-16-16-16-6 0-9 3-12 3s-6-3-12-3z" fill="#eef1ff" stroke="#1f44e0" stroke-width="4"/></g><rect x="40" y="40" width="70" height="70" rx="35" fill="#ffffff14"/>`},
+{id:'tienda',n:'Tienda o minimarket',i:'caja',p:'tienda',app:1,t:'Chastap para vender sin parar',d:'Cobra rápido, entrega comprobantes y mira cuánto vendiste hoy.',props:`<g opacity=".9"><rect x="300" y="40" width="180" height="12" rx="4" fill="#ffffff30"/><rect x="300" y="110" width="180" height="12" rx="4" fill="#ffffff30"/><rect x="310" y="60" width="26" height="50" rx="5" fill="#38c6f4"/><rect x="342" y="72" width="22" height="38" rx="5" fill="#fff"/><rect x="370" y="56" width="30" height="54" rx="5" fill="#8f6bff"/><rect x="406" y="68" width="24" height="42" rx="5" fill="#ffd166"/><rect x="436" y="62" width="30" height="48" rx="5" fill="#fff"/></g>`},
+{id:'resto',n:'Restaurante',i:'bolsa',p:'chef',app:1,t:'Chastap para tu restaurante',d:'Cobra en segundos, entrega comprobantes y conoce las ventas del día.',props:`<g class="tw"><circle cx="400" cy="90" r="50" fill="#fff"/><circle cx="400" cy="90" r="34" fill="#eef1ff"/><circle cx="388" cy="84" r="10" fill="#ffd166"/><circle cx="410" cy="96" r="8" fill="#38c6f4"/><circle cx="404" cy="76" r="6" fill="#ff7a7a"/></g>`}
 ];
 const tabs=document.getElementById('tabs'),scene=document.getElementById('scene');
 tabs.innerHTML=biz.map((b,i)=>`<button type="button" role="tab" id="tb-${b.id}" aria-selected="${i?'false':'true'}" aria-controls="scene" data-b="${i}"><i>${ic(b.i)}</i>${b.n}</button>`).join('');
 const showBiz=i=>{const b=biz[i];
-scene.innerHTML=`<svg viewBox="0 0 500 400" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><rect width="500" height="400" fill="#1f44e0"/><circle cx="420" cy="360" r="200" fill="#2a52ea"/><rect x="0" y="330" width="500" height="70" fill="#1836b8"/>${b.props}${fig(b.p,10,96,1.25)}</svg><div class="rec"><small>Te recomendamos</small><h4>${b.t}</h4><p>${b.d}</p><div class="acts"><button class="btn sm" type="button" data-app="${b.apps[0]}">Ver ${apps[b.apps[0]][1]}</button><button class="lk" type="button" data-app="${b.apps[1]}">Ver ${apps[b.apps[1]][1]} <span class="ar" aria-hidden="true">→</span></button></div></div>`;
+scene.innerHTML=`<svg viewBox="0 0 500 400" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><rect width="500" height="400" fill="#1f44e0"/><circle cx="420" cy="360" r="200" fill="#2a52ea"/><rect x="0" y="330" width="500" height="70" fill="#1836b8"/>${b.props}${fig(b.p,10,96,1.25)}</svg><div class="rec"><small>Te recomendamos</small><h4>${b.t}</h4><p>${b.d}</p><div class="acts"><a class="btn sm" href="#app-${b.app}">Ver ${apps[b.app][1]}</a><a class="lk" href="${waMsg('Hola Arubit, quiero una demo de '+apps[b.app][1])}">Pedir demo <span class="ar" aria-hidden="true">→</span></a></div></div>`;
 scene.setAttribute('aria-labelledby','tb-'+b.id);scene.classList.remove('swap');void scene.offsetWidth;scene.classList.add('swap');
 tabs.querySelectorAll('button').forEach((t,j)=>t.setAttribute('aria-selected',j===i))};
 tabs.addEventListener('click',e=>{const t=e.target.closest('[data-b]');if(t)showBiz(+t.dataset.b)});
@@ -733,20 +673,6 @@ if(matchMedia('(hover:hover)').matches){hero.addEventListener('pointermove',e=>{
 document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${((e.clientX-r.left)/r.width-.5)*8}px ${((e.clientY-r.top)/r.height-.5)*8}px`});b.addEventListener('pointerleave',()=>{b.style.translate=''})});}
 
 
-const tst=[
-['Carmen Rodríguez','Odontóloga · Consultorio dental','Odontova','Antes tenía las citas en un cuaderno. Ahora mis pacientes reciben su recordatorio y casi nadie falta.','dentista'],
-['Luis Herrera','Dueño de minimarket','Chastap','Cobro mucho más rápido y al final del día ya sé cuánto vendí, sin hacer cuentas a mano.','tienda'],
-['Valeria Gómez','Salón de belleza','Agendio','Mis clientas reservan solas por el celular. Me ahorró horas de mensajes cada semana.','salon'],
-['Andrés Castillo','Restaurante familiar','Pedixo','Los pedidos para llevar ya no se pierden. Todo el equipo ve lo que hay que preparar.','chef'],
-['Paola Mendoza','Ortodoncista','Odontova','El odontograma y la historia de cada paciente están a un clic. Se ve muy profesional.','dev2'],
-['Jorge Paredes','Distribuidora de productos','Stokia','Por fin sé qué tengo en bodega. Me avisa antes de que se acabe lo que más se vende.','dev1'],
-['Daniela Vargas','Tienda de ropa','Chastap','Lo aprendí a usar en una tarde. Y cuando tengo dudas me responden rápido por WhatsApp.','dev3'],
-['Ricardo Salazar','Ferretería','Clientra','Ahora sé quiénes son mis mejores clientes y cuándo llamarlos para ofrecerles algo.','tienda']
-];
-const tcard=t=>`<figure class="tc" style="margin:0"><span class="ex">Ejemplo</span><div class="st" aria-label="5 de 5">★★★★★</div><q>${t[3]}</q><figcaption class="who"><span class="av"><svg viewBox="20 30 160 160" aria-hidden="true">${person(P[t[4]])}</svg></span><span><b>${t[0]}</b><small>${t[1]}</small></span><span class="app">${t[2]}</span></figcaption></figure>`;
-const half=(a,b)=>tst.slice(a,b).map(tcard).join('');
-document.getElementById('trk1').innerHTML=half(0,4)+half(0,4);
-document.getElementById('trk2').innerHTML=half(4,8)+half(4,8);
 const st=document.getElementById('stage');
 if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
 document.querySelector('.hero').addEventListener('pointermove',e=>{const r=st.getBoundingClientRect();st.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));st.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3))});
